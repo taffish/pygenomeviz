@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+
+case "${1:-}" in
+  -h|--help|"")
+    cat <<'EOF'
+pyGenomeViz command suite
+
+Usage:
+  pygenomeviz [--help | --version]
+  pgv-blast   [ARGS...]
+  pgv-mummer  [ARGS...]
+  pgv-mmseqs  [ARGS...]
+  pgv-pmauve  [ARGS...]
+  pgv-download [ARGS...]
+  pgv-gui     [ARGS...]
+
+This helper only lists the installed pyGenomeViz commands. Run an upstream
+command directly for real work, for example:
+  pgv-blast --help
+  pgv-gui --help
+EOF
+    ;;
+  -v|--version)
+    python -c 'import pygenomeviz; print(f"pyGenomeViz {pygenomeviz.__version__}")'
+    ;;
+  *)
+    cat >&2 <<'EOF'
+Unknown pygenomeviz helper option.
+Run: pygenomeviz --help
+EOF
+    exit 2
+    ;;
+esac

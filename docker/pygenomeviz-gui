@@ -1,0 +1,154 @@
+#!/bin/sh
+set -eu
+
+port=8501
+host_port=
+log_file=/tmp/pygenomeviz-gui.log
+startup_timeout=120
+
+usage() {
+  cat <<'EOF'
+Start the pyGenomeViz Streamlit GUI.
+
+Usage:
+  pygenomeviz-gui [--port PORT] [--host-port PORT] [--log-file FILE]
+
+Options:
+  -p, --port PORT       Container listen port, default 8501
+  --host-port PORT      Host port shown in the printed URL, default same as --port
+  --log-file FILE       Internal Streamlit log file, default /tmp/pygenomeviz-gui.log
+  --startup-timeout N   Seconds to wait for local service readiness, default 120
+  -h, --help            Show this help
+  -v, --version         Show upstream pgv-gui version
+
+Behavior:
+  Prints the host URL, SSH tunnel example, and Ctrl-C stop instruction.
+  Streamlit logs are kept in --log-file unless startup fails.
+EOF
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -p|--port)
+      if [ "$#" -lt 2 ]; then
+        echo "pygenomeviz-gui: missing value for $1" >&2
+        exit 2
+      fi
+      port="$2"
+      shift 2
+      ;;
+    --host-port)
+      if [ "$#" -lt 2 ]; then
+        echo "pygenomeviz-gui: missing value for $1" >&2
+        exit 2
+      fi
+      host_port="$2"
+      shift 2
+      ;;
+    --log-file)
+      if [ "$#" -lt 2 ]; then
+        echo "pygenomeviz-gui: missing value for $1" >&2
+        exit 2
+      fi
+      log_file="$2"
+      shift 2
+      ;;
+    --startup-timeout)
+      if [ "$#" -lt 2 ]; then
+        echo "pygenomeviz-gui: missing value for $1" >&2
+        exit 2
+      fi
+      startup_timeout="$2"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -v|--version)
+      pgv-gui --version
+      exit 0
+      ;;
+    --)
+      shift
+      break
+      ;;
+    *)
+      echo "pygenomeviz-gui: unknown option: $1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
+
+if [ "$#" -gt 0 ]; then
+  echo "pygenomeviz-gui: unexpected argument: $1" >&2
+  usage >&2
+  exit 2
+fi
+
+if [ -z "$host_port" ]; then
+  host_port="$port"
+fi
+
+pid=
+
+cleanup() {
+  if [ -n "$pid" ]; then
+    kill "$pid" 2>/dev/null || true
+    wait "$pid" >/dev/null 2>&1 || true
+  fi
+}
+
+trap 'cleanup; exit 130' INT
+trap 'cleanup; exit 143' TERM
+trap 'cleanup' EXIT
+
+: > "$log_file"
+
+cat <<EOF
+pyGenomeViz GUI is starting.
+
+Open this URL after mapping the container port to the host:
+  http://127.0.0.1:${host_port}/
+
+If this is running on a remote server over SSH, tunnel the port first:
+  ssh -L ${host_port}:127.0.0.1:${host_port} user@server
+
+Then open the same URL in your local browser.
+
+Press Ctrl-C to stop this GUI session.
+Internal Streamlit log:
+  ${log_file}
+EOF
+
+pgv-gui --port "$port" >"$log_file" 2>&1 &
+pid="$!"
+
+i=0
+while [ "$i" -lt "$startup_timeout" ]; do
+  if curl -fs "http://127.0.0.1:${port}/" >/dev/null 2>&1; then
+    echo
+    echo "pyGenomeViz GUI is ready."
+    set +e
+    wait "$pid"
+    status="$?"
+    set -e
+    trap - EXIT
+    exit "$status"
+  fi
+
+  if ! kill -0 "$pid" 2>/dev/null; then
+    echo "pygenomeviz-gui: Streamlit exited before the service was ready." >&2
+    tail -n 40 "$log_file" >&2 || true
+    wait "$pid" >/dev/null 2>&1 || true
+    exit 1
+  fi
+
+  i=$((i + 1))
+  sleep 1
+done
+
+echo "pygenomeviz-gui: timed out waiting for http://127.0.0.1:${port}/" >&2
+tail -n 40 "$log_file" >&2 || true
+exit 1
