@@ -1,4 +1,4 @@
-taf-pygenomeviz 1.6.1-r1
+taf-pygenomeviz 1.7.0-r1
 
 TAFFISH wrapper for pyGenomeViz, a Python package and CLI suite for
 comparative genome visualization with static figure/HTML output and an
@@ -17,13 +17,10 @@ Common use:
 CLI workflows:
   taf-pygenomeviz pgv-blast genome1.gbk genome2.gbk \
     -o pgv-blast-out --seqtype protein --show_scale_bar
-
   taf-pygenomeviz pgv-mummer genome1.gbk genome2.gbk \
     -o pgv-mummer-out --show_scale_bar
-
   taf-pygenomeviz pgv-mmseqs genome1.gbk genome2.gbk \
     -o pgv-mmseqs-out --show_scale_bar
-
   taf-pygenomeviz pgv-pmauve genome1.gbk genome2.gbk \
     -o pgv-pmauve-out --show_scale_bar
 
@@ -32,24 +29,20 @@ Browser GUI:
   TAFFISH_DOCKER_RUN_ARGS="-p 127.0.0.1:8501:8501 -v \"$PWD:/work\"" \
   taf-pygenomeviz pygenomeviz-gui --port 8501
 
-The helper prints the URL, an SSH tunnel example, and how to stop the
-foreground GUI session with Ctrl-C. The default URL is:
+The helper prints the URL, SSH tunnel example, and Ctrl-C stop instruction.
+Default URL:
   http://127.0.0.1:8501/
 
-Podman GUI example:
-  TAFFISH_CONTAINER_BACKEND=podman \
-  TAFFISH_PODMAN_RUN_ARGS="-p 127.0.0.1:8501:8501 -v \"$PWD:/work\"" \
-  taf-pygenomeviz pygenomeviz-gui --port 8501
+For Podman, use TAFFISH_CONTAINER_BACKEND=podman and TAFFISH_PODMAN_RUN_ARGS
+with the same localhost port mapping.
 
 Alternate host port:
   TAFFISH_DOCKER_RUN_ARGS="-p 127.0.0.1:8510:8501 -v \"$PWD:/work\"" \
   taf-pygenomeviz pygenomeviz-gui --port 8501 --host-port 8510
 
 Remote server over SSH:
-  On the server, run pygenomeviz-gui with a localhost port mapping.
-  From your laptop, tunnel the port:
-    ssh -L 8501:127.0.0.1:8501 user@server
-  Then open the same 127.0.0.1 URL in your local browser.
+  ssh -L 8501:127.0.0.1:8501 user@server
+  Then open http://127.0.0.1:8501/ locally.
 
 TAF app options:
   -h, --help       Show this help text
@@ -65,10 +58,8 @@ Command-mode notes:
   through command mode.
 
 Included external tools:
-  - pgv-blast uses NCBI BLAST+
-  - pgv-mummer uses MUMmer
-  - pgv-mmseqs uses MMseqs2
-  - pgv-pmauve uses progressiveMauve
+  pgv-blast uses BLAST+; pgv-mummer uses MUMmer; pgv-mmseqs uses MMseqs2;
+  pgv-pmauve uses progressiveMauve.
 
 Data and GUI notes:
   - Mount host data or run from the input directory when using GenBank, GFF,
@@ -85,7 +76,7 @@ Data and GUI notes:
   - Apptainer browser-service support is site-dependent.
 
 Container:
-  image: ghcr.io/taffish/pygenomeviz:1.6.1-r1
+  image: ghcr.io/taffish/pygenomeviz:1.7.0-r1
   supported backends: apptainer, podman, docker
   supported native platforms: linux/amd64, linux/arm64
 
@@ -93,8 +84,8 @@ Upstream:
   project: pyGenomeViz
   homepage: https://moshi4.github.io/pyGenomeViz/
   source:   https://github.com/moshi4/pyGenomeViz
-  version:  v1.6.1
-  package:  pypi://pygenomeviz[gui]==1.6.1
+  version:  v1.7.0
+  package:  pypi://pygenomeviz[gui]==1.7.0
   license: MIT
   citation: Shimoyama Y. pyGenomeViz: A genome visualization python package
             for comparative genomics.

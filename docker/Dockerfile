@@ -1,4 +1,4 @@
-ARG PYGENOMEVIZ_VERSION=1.6.1
+ARG PYGENOMEVIZ_VERSION=1.7.0
 
 FROM python:3.12-slim-bookworm
 
@@ -51,7 +51,7 @@ RUN set -eux; \
     command -v nucmer >/dev/null; \
     command -v mmseqs >/dev/null; \
     command -v progressiveMauve >/dev/null; \
-    python -c "from pygenomeviz import GenomeViz; gv=GenomeViz(); t=gv.add_feature_track('seq1', 1000); t.add_feature(100, 300, 1, label='geneA'); gv.savefig('/tmp/pygenomeviz-check.svg')"; \
+    python -c "from pygenomeviz import GenomeViz; gv=GenomeViz(); t=gv.add_feature_track('seq1', 1000); t.add_feature(100, 300, 1, label='geneA'); t.add_promoter(400); t.add_lollipop(500); t.add_highlight((600, 700)); gv.savefig('/tmp/pygenomeviz-check.svg')"; \
     test -s /tmp/pygenomeviz-check.svg; \
     grep -F "<svg" /tmp/pygenomeviz-check.svg >/dev/null; \
     rm -f /tmp/pygenomeviz-check.svg

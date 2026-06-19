@@ -1,6 +1,6 @@
 # taf-pygenomeviz
 
-TAFFISH wrapper for pyGenomeViz 1.6.1, a Python package and CLI suite for
+TAFFISH wrapper for pyGenomeViz 1.7.0, a Python package and CLI suite for
 comparative genome visualization based on Matplotlib. This app includes the
 upstream `pgv-*` commands, Python API access, static figure/HTML output support,
 and the optional Streamlit browser GUI.
@@ -8,9 +8,9 @@ and the optional Streamlit browser GUI.
 ## Package Identity
 
 - Package: `pygenomeviz`
-- Version: `1.6.1-r1`
+- Version: `1.7.0-r1`
 - Command: `taf-pygenomeviz`
-- Image: `ghcr.io/taffish/pygenomeviz:1.6.1-r1`
+- Image: `ghcr.io/taffish/pygenomeviz:1.7.0-r1`
 - Kind: `tool`
 - Native platforms: `linux/amd64`, `linux/arm64`
 - Upstream: [moshi4/pyGenomeViz](https://github.com/moshi4/pyGenomeViz)
@@ -159,7 +159,7 @@ directory.
 
 ## Reproducibility Notes
 
-- pyGenomeViz is installed from PyPI as `pygenomeviz[gui]==1.6.1`.
+- pyGenomeViz is installed from PyPI as `pygenomeviz[gui]==1.7.0`.
 - External aligners are installed from Debian bookworm packages and smoke-tested
   for command availability.
 - The smoke suite checks the pyGenomeViz runtime version, core CLI helps,
@@ -173,8 +173,8 @@ directory.
 
 - Homepage: <https://moshi4.github.io/pyGenomeViz/>
 - Source: <https://github.com/moshi4/pyGenomeViz>
-- Version page: <https://github.com/moshi4/pyGenomeViz/tree/v1.6.1>
-- PyPI: <https://pypi.org/project/pygenomeviz/1.6.1/>
+- Version page: <https://github.com/moshi4/pyGenomeViz/releases/tag/v1.7.0>
+- PyPI: <https://pypi.org/project/pygenomeviz/1.7.0/>
 - License: MIT
 - Citation: Shimoyama Y. pyGenomeViz: A genome visualization python package for
   comparative genomics.
