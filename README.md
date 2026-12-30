@@ -8,6 +8,15 @@ pyGenomeViz draws comparative genome maps as static figures or HTML.
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Graphical Interface](#graphical-interface) · [Inputs and Outputs](#inputs-and-outputs) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**pyGenomeViz 1.7.0** provides a command summary through `pygenomeviz`. Put the program you want after the launcher.
+
+- **Comparison plots** — `pgv-blast`, `pgv-mummer`, `pgv-mmseqs` and `pgv-pmauve` use the included command-line backends.
+- **Browser** — `pygenomeviz-gui` starts a Streamlit session. `pgv-gui` is the original launcher.
+- **Scripts** — `python` runs **Python 3.12.13** with `import pygenomeviz`. A Jupyter server is separate.
+- **Downloads** — `pgv-download` retrieves data over the network.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
