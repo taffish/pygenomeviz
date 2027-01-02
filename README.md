@@ -2,9 +2,14 @@
 
 pyGenomeViz draws comparative genome maps as static figures or HTML.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+pyGenomeViz is developed by the [pyGenomeViz project](https://moshi4.github.io/pyGenomeViz/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `pygenomeviz` · `1.7.0-r1` · [Upstream](https://moshi4.github.io/pyGenomeViz/) · [TAFFISH Hub](https://taffish.github.io/en/apps/pygenomeviz/1.7.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `pygenomeviz` · `1.7.0-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/pygenomeviz/1.7.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/pygenomeviz) and [GHCR](https://github.com/taffish/pygenomeviz/pkgs/container/pygenomeviz).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Graphical Interface](#graphical-interface) · [Inputs and Outputs](#inputs-and-outputs) · [Citation](#license-and-citation)**
 
