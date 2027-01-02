@@ -8,7 +8,7 @@ pyGenomeViz is developed by the [pyGenomeViz project](https://moshi4.github.io/p
 
 **TAFFISH Tool** · `pygenomeviz` · `1.7.0-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/pygenomeviz/1.7.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/pygenomeviz/1.7.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/pygenomeviz) and [GHCR](https://github.com/taffish/pygenomeviz/pkgs/container/pygenomeviz).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Graphical Interface](#graphical-interface) · [Inputs and Outputs](#inputs-and-outputs) · [Citation](#license-and-citation)**
